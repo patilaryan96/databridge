@@ -1,0 +1,57 @@
+services:
+  db:
+    container_name: mysql-db
+    image: mysql:8.0
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - databridge-vol:/var/lib/mysql
+    networks:
+      - databridge-net
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: appdb
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  frontend:
+    container_name: web-ui
+    build: ./frontend
+    ports:
+      - "8000:80"
+    networks:
+      - databridge-net
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    container_name: api-container
+    build: ./backend
+    environment:
+      DB_HOST: mysql-db
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_DATABASE: appdb
+    ports:
+      - "3000:3000"
+    networks:
+      - databridge-net
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+
+volumes:
+  databridge-vol:
+    name: databridge-vol
+
+networks:
+  databridge-net:
+    name: databridge-net
+    driver: bridge
+
+  

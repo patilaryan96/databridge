@@ -1,0 +1,13 @@
+#gitignore for databridge-lite project
+node_modules/
+.env
+.pnp
+.pnp.js
+.pnpm-store/
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite
+*.sqlite3
+*.db
