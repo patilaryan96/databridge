@@ -34,7 +34,7 @@ services:
       DB_HOST: mysql-db
       DB_USER: root
       DB_PASSWORD: root
-      DB_DATABASE: appdb
+      DB_NAME: appdb
     ports:
       - "3000:3000"
     networks:
